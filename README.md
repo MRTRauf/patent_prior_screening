@@ -1,106 +1,103 @@
-﻿# IP Patent Insight & Automation (Prototype)
+# IP Patent Insight & Automation
 
-A practical prototype for faster prior-art screening and IP triage.
+## Short Description
+IP Patent Insight & Automation is a prototype dashboard for prior-art screening and technology intelligence using patent data from The Lens.  
+Users can search by topic, automatically rank patents by semantic relevance, and review explainable keyword signals for faster decision-making.  
+The app combines retrieval, ranking, explainability, and analytics in one Streamlit interface.
 
-## What this is
+## Features
+- Patent retrieval from The Lens
+- Semantic similarity ranking with sentence embeddings
+- Explainable relevance keywords (`why_terms`)
+- Interactive Streamlit dashboard for non-technical users
+- Analytics: trend by year, top companies, score statistics, top terms
+- Exportable result bundles for reporting and audit trail
 
-`patent_prior_screening` is a workflow prototype that retrieves patent data from The Lens export endpoint, ranks relevance using semantic similarity, adds explainability (`why_terms`), enriches metadata (`publication_no`, `doc_type`, `legal_status`), generates analytics, and exports run bundles for auditability. The project includes a non-technical, executive-friendly Streamlit dashboard.
-
-## Key features
-
-- Patent retrieval from The Lens public export endpoint
-- Semantic ranking using `sentence-transformers` + cosine similarity
-- Explainability via `why_terms` (term-based rationale)
-- Metadata enrichment (best-effort): `publication_no`, `doc_type`, `legal_status`
-- Analytics: year trend, top terms, top companies
-- Export bundle: `ranked_patents.csv` + `summary.json` + `run_log.csv`
-- Streamlit dashboard for end-to-end usage
-
-## Architecture
-
+## System Architecture / Workflow
 ```text
-Query -> Retrieval -> Preprocess -> Rank -> Explain -> Enrich -> Analytics -> Export -> Streamlit UI
+User Query
+   |
+   v
+Retrieve Patents (The Lens)
+   |
+   v
+Preprocess & Clean Data
+   |
+   v
+Semantic Ranking (Sentence Transformers)
+   |
+   v
+Explainability (why_terms)
+   |
+   v
+Insights (Trend, Companies, Terms, Scores)
+   |
+   v
+Streamlit Dashboard + Export
 ```
 
-## Screenshots
+## Demo Screenshots
+![Interface](assets/screenshots/interface.png)
 
-> Place screenshots under `assets/screenshots/`.
+![Search Results](assets/screenshots/search_results.png)
 
-![Dashboard - Results](assets/screenshots/dashboard_results.png)
+![Insights Dashboard](assets/screenshots/insights_dashboard.png)
 
-![Dashboard - Insights](assets/screenshots/dashboard_insights.png)
-
-![Export bundle](assets/screenshots/export_bundle.png)
-
-## Setup
-
-Windows PowerShell:
-
+## Installation
 ```powershell
-# 1) Create virtual environment
+# Create and activate virtual environment (Windows PowerShell)
 python -m venv .venv
-
-# 2) Activate
 .\.venv\Scripts\Activate.ps1
 
-# 3) Install dependencies
+# Install dependencies
 python -m pip install -r requirements.txt
 ```
 
-Optional environment variable:
-
-- `HF_TOKEN` can be set for authenticated Hugging Face model downloads (optional).
-- Example (PowerShell):
-
+## Usage
 ```powershell
-$env:HF_TOKEN = "your_token_here"
-```
-
-## Run
-
-CLI smoke tests:
-
-```powershell
-python -m src.similarity
-python -m src.explain
-python -m src.analytics
-python -m src.export
-```
-
-Run Streamlit UI:
-
-```powershell
+# Run the Streamlit app
 python -m streamlit run app.py
 ```
 
-## Output artifacts
+## Example Query
+Use a query such as:
 
-Each export run writes to:
+```text
+wastewater polymer
+```
 
-- `outputs/exports/<run_id>/ranked_patents.csv`
-  - Top ranked patent rows for sharing and review
-- `outputs/exports/<run_id>/summary.json`
-  - Query metadata, score stats, optional trend/term/company summaries
-- `outputs/exports/run_log.csv`
-  - Append-only audit trail across runs (`timestamp`, `run_id`, query, file paths)
+The system will retrieve candidate patents, rank them by semantic relevance, and show explanations plus analytics.
 
-## Notes & limitations
+## Project Structure
+```text
+patent_prior_screening/
+|-- app.py
+|-- src/
+|   |-- api_patents.py
+|   |-- preprocess.py
+|   |-- similarity.py
+|   |-- explain.py
+|   |-- enrich_lens.py
+|   |-- analytics.py
+|   `-- export.py
+|-- tools/
+|   `-- take_screenshots.py
+`-- assets/
+    `-- screenshots/
+```
 
-- Ranking quality is limited to the fetched subset (`n_results`), not the full global patent universe.
-- Metadata enrichment is best-effort and scrapes Lens patent pages only for top rows.
-- External rate limits and unauthenticated model/API downloads can produce warnings or slower first-run behavior.
+## Tech Stack
+- Python
+- Streamlit
+- Sentence Transformers
+- Pandas
+- Requests
 
-## Roadmap
-
-- Add retrieval pagination for broader recall
-- Support optional authenticated Lens API integration
-- Improve company normalization and entity consolidation
-- Add monitoring/alerts for pipeline health and failures
-
-## Contributing
-
-Contributions are welcome. Please open an issue first for major changes so scope and approach can be aligned.
+## Future Improvements
+- Add pagination and broader retrieval coverage
+- Support authenticated Lens API mode (optional)
+- Improve company/entity normalization
+- Add monitoring and alerting for pipeline health
 
 ## License
-
 TBD
