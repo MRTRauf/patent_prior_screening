@@ -1,9 +1,15 @@
 """Semantic similarity ranking for patent records."""
 
 import re
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import pandas as pd
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer as SentenceTransformerType
+else:
+    SentenceTransformerType = Any
 
 try:
     from sentence_transformers import SentenceTransformer
@@ -41,7 +47,9 @@ def _cosine_similarity(query_vec: np.ndarray, matrix: np.ndarray) -> np.ndarray:
     return (matrix @ query_vec) / denom
 
 
-def _embed_with_cache(model: SentenceTransformer, texts: list[str]) -> dict[str, np.ndarray]:
+def _embed_with_cache(
+    model: SentenceTransformerType, texts: list[str]
+) -> dict[str, np.ndarray]:
     """Encode unique texts once and return an in-memory embedding cache."""
     unique_texts = list(dict.fromkeys(texts))
     unique_embeddings = model.encode(unique_texts, convert_to_numpy=True)
