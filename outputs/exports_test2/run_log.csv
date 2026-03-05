@@ -1,0 +1,2 @@
+timestamp,run_id,query,n_ranked,top_k,csv_path,json_path
+2026-03-05T14:52:05.488380,20260305_145205,q,3,3,outputs\exports_test2\20260305_145205\ranked_patents.csv,outputs\exports_test2\20260305_145205\summary.json

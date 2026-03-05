@@ -1,0 +1,4 @@
+patent_number,company,patent_url,score
+1,A Co,u1,0.8
+2,unknown,u2,0.7
+3,A Co,u3,0.9

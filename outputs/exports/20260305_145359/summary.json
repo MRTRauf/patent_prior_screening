@@ -1,0 +1,255 @@
+{
+  "run_id": "20260305_145359",
+  "query": "wastewater polymer",
+  "generated_at": "2026-03-05T14:53:59.552838",
+  "n_ranked": 30,
+  "top_k": 30,
+  "score_stats": {
+    "min": 0.5012802243232727,
+    "mean": 0.5750618642568589,
+    "median": 0.5767011940479279,
+    "max": 0.6714565038681031
+  },
+  "year_trend": [
+    {
+      "year": 1994,
+      "count": 1
+    },
+    {
+      "year": 1995,
+      "count": 1
+    },
+    {
+      "year": 1998,
+      "count": 1
+    },
+    {
+      "year": 2000,
+      "count": 1
+    },
+    {
+      "year": 2001,
+      "count": 1
+    },
+    {
+      "year": 2003,
+      "count": 1
+    },
+    {
+      "year": 2005,
+      "count": 1
+    },
+    {
+      "year": 2010,
+      "count": 1
+    },
+    {
+      "year": 2011,
+      "count": 1
+    },
+    {
+      "year": 2012,
+      "count": 3
+    },
+    {
+      "year": 2013,
+      "count": 2
+    },
+    {
+      "year": 2016,
+      "count": 2
+    },
+    {
+      "year": 2017,
+      "count": 3
+    },
+    {
+      "year": 2018,
+      "count": 2
+    },
+    {
+      "year": 2019,
+      "count": 1
+    },
+    {
+      "year": 2020,
+      "count": 1
+    },
+    {
+      "year": 2022,
+      "count": 2
+    },
+    {
+      "year": 2023,
+      "count": 2
+    },
+    {
+      "year": 2024,
+      "count": 2
+    },
+    {
+      "year": 2025,
+      "count": 1
+    }
+  ],
+  "top_terms": [
+    {
+      "term": "polymer",
+      "weight": 0.0534027652517793
+    },
+    {
+      "term": "organic",
+      "weight": 0.04533532660280261
+    },
+    {
+      "term": "turbidity",
+      "weight": 0.038351456466095876
+    },
+    {
+      "term": "solids",
+      "weight": 0.02992225218761195
+    },
+    {
+      "term": "magnetic",
+      "weight": 0.02933607364940157
+    },
+    {
+      "term": "suspended",
+      "weight": 0.027564748955721547
+    },
+    {
+      "term": "suspended solids",
+      "weight": 0.027524159377944578
+    },
+    {
+      "term": "containing",
+      "weight": 0.02554964743939652
+    },
+    {
+      "term": "step",
+      "weight": 0.025500147705216147
+    },
+    {
+      "term": "removing",
+      "weight": 0.025101973112227546
+    },
+    {
+      "term": "separated",
+      "weight": 0.02508300218552155
+    },
+    {
+      "term": "color",
+      "weight": 0.02371038665348768
+    },
+    {
+      "term": "solids wastewater",
+      "weight": 0.023070086618390218
+    },
+    {
+      "term": "includes",
+      "weight": 0.022685316109238227
+    },
+    {
+      "term": "aqueous",
+      "weight": 0.022586451508604555
+    }
+  ],
+  "top_companies": [
+    {
+      "company": "PROACT SERVICES CORPORATION (2014-04-22)",
+      "count": 4
+    },
+    {
+      "company": "XI'AN SHIYOU UNIVERSITY (2021-07-05)",
+      "count": 2
+    },
+    {
+      "company": "NALCO CHEMICAL CO",
+      "count": 2
+    },
+    {
+      "company": "MITSUBISHI CHEMICAL CORPORATION (2019-09-20)",
+      "count": 2
+    },
+    {
+      "company": "MITSUBISHI GAS CHEMICAL CO",
+      "count": 1
+    },
+    {
+      "company": "UNICHARM CORPORATION (2024-12-18)",
+      "count": 1
+    },
+    {
+      "company": "MITSUBISHI CHEM CORP",
+      "count": 1
+    },
+    {
+      "company": "SOLVAY",
+      "count": 1
+    },
+    {
+      "company": "KESHAVARZI BEHNAM",
+      "count": 1
+    },
+    {
+      "company": "MITSUBISHI CHEMICAL CORPORATION (2017-09-28)",
+      "count": 1
+    },
+    {
+      "company": "NALCO CHEMICAL COMPANY (1993-08-30)",
+      "count": 1
+    },
+    {
+      "company": "DAVIS ROBERT",
+      "count": 1
+    },
+    {
+      "company": "BELL HELICOPTER TEXTRON INC (2008-08-12)",
+      "count": 1
+    },
+    {
+      "company": "HITACHI LTD (2013-04-01)",
+      "count": 1
+    },
+    {
+      "company": "UNIVERSITY OF SOUTH FLORIDA (2024-12-17)",
+      "count": 1
+    },
+    {
+      "company": "ACHEMCO INC (1999-09-30)",
+      "count": 1
+    },
+    {
+      "company": "DEWATER SOLUTIONS INC (2001-01-18)",
+      "count": 1
+    },
+    {
+      "company": "VEOLIA WATER SOLUTIONS & TECHNOLOGIES SUPPORT (2010-07-21)",
+      "count": 1
+    },
+    {
+      "company": "FUJI ELECTRIC CO. LTD (2017-08-10)",
+      "count": 1
+    },
+    {
+      "company": "MULTI-CHEM GROUP LLC (2020-07-10)",
+      "count": 1
+    },
+    {
+      "company": "KING SAUD UNIVERSITY (2015-03-01)",
+      "count": 1
+    },
+    {
+      "company": "SIMCO PRODUCTS INC (2003-11-04)",
+      "count": 1
+    },
+    {
+      "company": "GRADIANT CORP",
+      "count": 1
+    },
+    {
+      "company": "DALY DANIEL",
+      "count": 1
+    }
+  ]
+}

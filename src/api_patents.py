@@ -1,6 +1,7 @@
 """Patent search client for The Lens public export endpoint."""
 
 import io
+import re
 from typing import Any
 
 import pandas as pd
@@ -17,6 +18,37 @@ LENS_FIELDS = [
     "ABSTRACT",
     "PUBLICATION_DATE",
     "PUBLICATION_YEAR",
+    "APPLICANTS",
+    "OWNERS",
+]
+COMPANY_CANDIDATE_COLUMNS = [
+    "Assignee",
+    "Assignees",
+    "Owner",
+    "Owners",
+    "Applicant",
+    "Applicants",
+    "Assignee Organization",
+    "Assignee Name",
+    "Owner Name",
+    "Applicant Name",
+    "Applicants/Assignees",
+    "Current Assignee",
+]
+PUBLICATION_NO_CANDIDATE_COLUMNS = [
+    "Publication Number",
+    "Publication No",
+    "Publication",
+    "Publication Key",
+]
+DOC_TYPE_CANDIDATE_COLUMNS = [
+    "Document Type",
+    "Doc Type",
+    "Type",
+]
+LEGAL_STATUS_CANDIDATE_COLUMNS = [
+    "Legal Status",
+    "Status",
 ]
 RESULT_COLUMNS = [
     "patent_number",
@@ -24,6 +56,11 @@ RESULT_COLUMNS = [
     "patent_abstract",
     "patent_date",
     "assignee_organization",
+    "company",
+    "patent_url",
+    "publication_no",
+    "doc_type",
+    "legal_status",
     "source",
 ]
 
@@ -77,6 +114,45 @@ def _pick_patent_date(row: pd.Series) -> str:
     return publication_date or publication_year
 
 
+def _first_name(value: str) -> str:
+    parts = re.split(r"[;|,]", value)
+    for part in parts:
+        cleaned = part.strip()
+        if cleaned:
+            return cleaned
+    return ""
+
+
+def _pick_company(row: pd.Series) -> str:
+    for col in COMPANY_CANDIDATE_COLUMNS:
+        if col not in row:
+            continue
+        value = _to_text(row.get(col))
+        if not value:
+            continue
+        company = _first_name(value)
+        if company:
+            return company
+    return "unknown"
+
+
+def _pick_first_value(row: pd.Series, candidates: list[str]) -> str:
+    for col in candidates:
+        if col not in row:
+            continue
+        value = _to_text(row.get(col))
+        if value:
+            return value
+    return ""
+
+
+def _build_patent_url(patent_number: str) -> str:
+    number = patent_number.strip()
+    if not number:
+        return ""
+    return f"https://www.lens.org/lens/patent/{number}"
+
+
 def search_patents(query: str, n: int = 20) -> pd.DataFrame:
     """Search patents from The Lens export endpoint and return normalized results."""
     n = int(n)
@@ -118,13 +194,30 @@ def search_patents(query: str, n: int = 20) -> pd.DataFrame:
     if raw.empty:
         return pd.DataFrame(columns=RESULT_COLUMNS)
 
+    patent_numbers = raw.apply(_pick_patent_number, axis=1)
+    companies = raw.apply(_pick_company, axis=1)
+
     result = pd.DataFrame(
         {
-            "patent_number": raw.apply(_pick_patent_number, axis=1),
+            "patent_number": patent_numbers,
             "patent_title": raw.get("Title", pd.Series(dtype=str)).apply(_to_text),
             "patent_abstract": raw.get("Abstract", pd.Series(dtype=str)).apply(_to_text),
             "patent_date": raw.apply(_pick_patent_date, axis=1),
-            "assignee_organization": "unknown",
+            "assignee_organization": companies.where(companies != "", "unknown"),
+            "company": companies.where(companies != "", "unknown"),
+            "patent_url": patent_numbers.apply(_build_patent_url),
+            "publication_no": raw.apply(
+                lambda row: _pick_first_value(row, PUBLICATION_NO_CANDIDATE_COLUMNS),
+                axis=1,
+            ),
+            "doc_type": raw.apply(
+                lambda row: _pick_first_value(row, DOC_TYPE_CANDIDATE_COLUMNS),
+                axis=1,
+            ),
+            "legal_status": raw.apply(
+                lambda row: _pick_first_value(row, LEGAL_STATUS_CANDIDATE_COLUMNS),
+                axis=1,
+            ),
             "source": "The Lens",
         }
     )

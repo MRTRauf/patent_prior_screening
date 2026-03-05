@@ -1,0 +1,4 @@
+timestamp,run_id,query,n_ranked,top_k,csv_path,json_path
+2026-03-05T14:25:14.719002,20260305_142514,wastewater polymer,30,30,outputs\exports\20260305_142514\ranked_patents.csv,outputs\exports\20260305_142514\summary.json
+2026-03-05T14:53:59.552838,20260305_145359,wastewater polymer,30,30,outputs\exports\20260305_145359\ranked_patents.csv,outputs\exports\20260305_145359\summary.json
+2026-03-05T15:49:19.715260,20260305_154919,wastewater polymer,100,50,outputs\exports\20260305_154919\ranked_patents.csv,outputs\exports\20260305_154919\summary.json
